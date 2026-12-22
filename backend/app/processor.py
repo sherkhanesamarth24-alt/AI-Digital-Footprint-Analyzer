@@ -1,6 +1,6 @@
 
 import pandas as pd
-from app.processor import clean_activity_data
+
 
 def clean_activity_data(df: pd.DataFrame):
 
