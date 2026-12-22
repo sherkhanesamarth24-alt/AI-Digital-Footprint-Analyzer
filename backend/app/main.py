@@ -23,24 +23,24 @@ def home():
 async def upload_csv(file: UploadFile = File(...)):
 
     if not file.filename.lower().endswith(".csv"):
-        raise HTTPException(
-            status_code=400,
-            detail="Please upload a CSV file."
-        )
+        raise HTTPException(status_code=400, detail="Please upload a CSV file.")
 
     content = await file.read()
 
     try:
         df = pd.read_csv(io.BytesIO(content))
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid CSV file."
-        )
+        original_rows = len(df)
 
-    return {
-        "filename": file.filename,
-        "total_rows": len(df),
-        "columns": list(df.columns),
-        "message": "CSV uploaded successfully!"
-    }
+        cleaned_df = clean_activity_data(df)
+
+        return {
+            "filename": file.filename,
+            "original_rows": original_rows,
+            "cleaned_rows": len(cleaned_df),
+            "removed_rows": original_rows - len(cleaned_df),
+            "columns": list(cleaned_df.columns),
+            "message": "CSV cleaned successfully!"
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
