@@ -1,0 +1,6 @@
+website,title,visit_time,duration_minutes,category
+google.com,Google Search,2026-12-22 09:00,10,Education
+youtube.com,Python Tutorial,2026-12-22 09:15,30,Education
+instagram.com,Instagram,2026-12-22 10:00,15,Social Media
+github.com,GitHub,2026-12-22 10:30,40,Development
+netflix.com,Movie,2026-12-22 11:30,60,Entertainment
