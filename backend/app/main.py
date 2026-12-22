@@ -1,9 +1,11 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File, HTTPException
+import pandas as pd
+import io
 
 app = FastAPI(
     title="AI Digital Footprint Analyzer",
-    description="An intelligent platform for digital activity analysis.",
+    description="Digital Activity Analysis API",
     version="1.0.0"
 )
 
@@ -12,23 +14,32 @@ app = FastAPI(
 def home():
     return {
         "message": "AI Digital Footprint Analyzer API is running!",
-        "status": "success",
-        "version": "1.0.0"
+        "status": "success"
     }
 
 
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "service": "backend"
-    }
+@app.post("/upload-csv")
+async def upload_csv(file: UploadFile = File(...)):
 
+    if not file.filename.lower().endswith(".csv"):
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a CSV file."
+        )
 
-@app.get("/about")
-def about():
+    content = await file.read()
+
+    try:
+        df = pd.read_csv(io.BytesIO(content))
+    except Exception:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid CSV file."
+        )
+
     return {
-        "project": "AI Digital Footprint Analyzer",
-        "purpose": "Analyze digital activity and provide useful insights",
-        "technology": "Python + FastAPI"
+        "filename": file.filename,
+        "total_rows": len(df),
+        "columns": list(df.columns),
+        "message": "CSV uploaded successfully!"
     }
