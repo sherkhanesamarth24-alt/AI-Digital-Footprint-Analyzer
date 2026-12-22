@@ -2,6 +2,7 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 import pandas as pd
 import io
+from app.processor import clean_activity_data
 
 app = FastAPI(
     title="AI Digital Footprint Analyzer",
