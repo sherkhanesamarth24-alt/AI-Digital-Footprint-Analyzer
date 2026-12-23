@@ -3,6 +3,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 import pandas as pd
 import io
 from app.processor import clean_activity_data
+from app.analytics import analyze_website_usage
 
 app = FastAPI(
     title="AI Digital Footprint Analyzer",
