@@ -1,35 +1,39 @@
 
-@app.post("/upload-csv")
-async def upload_csv(file: UploadFile = File(...)):
+import pandas as pd
 
-    if not file.filename.lower().endswith(".csv"):
-        raise HTTPException(
-            status_code=400,
-            detail="Please upload a CSV file."
+
+def analyze_website_usage(df: pd.DataFrame):
+
+    total_visits = len(df)
+
+    unique_websites = int(df["website"].nunique())
+
+    total_time = float(df["duration_minutes"].sum())
+
+    website_visits = (
+        df["website"].value_counts().to_dict()
+    )
+
+    most_visited_website = (
+        df["website"].value_counts().idxmax()
+        if total_visits > 0
+        else None
+    )
+
+    category_usage = {}
+
+    if "category" in df.columns:
+        category_usage = (
+            df.groupby("category")["duration_minutes"]
+            .sum()
+            .to_dict()
         )
 
-    content = await file.read()
-
-    try:
-        df = pd.read_csv(io.BytesIO(content))
-
-        original_rows = len(df)
-
-        cleaned_df = clean_activity_data(df)
-
-        analytics = analyze_website_usage(cleaned_df)
-
-        return {
-            "filename": file.filename,
-            "original_rows": original_rows,
-            "cleaned_rows": len(cleaned_df),
-            "removed_rows": original_rows - len(cleaned_df),
-            "analytics": analytics,
-            "message": "CSV analyzed successfully!"
-        }
-
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return {
+        "total_visits": total_visits,
+        "unique_websites": unique_websites,
+        "total_browsing_time_minutes": total_time,
+        "most_visited_website": most_visited_website,
+        "website_visits": website_visits,
+        "category_usage_minutes": category_usage
+    }
