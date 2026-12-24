@@ -2,6 +2,7 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 import pandas as pd
 import io
+from app.services.privacy import check_privacy_awareness
 from app.services.insights import generate_insights
 from app.processor import clean_activity_data
 from app.analytics import analyze_website_usage
