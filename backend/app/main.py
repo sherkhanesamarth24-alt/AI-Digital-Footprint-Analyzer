@@ -40,7 +40,7 @@ async def upload_csv(file: UploadFile = File(...)):
 
         cleaned_df = clean_activity_data(df)
 
-        analytics = analyze_website_usage(cleaned_df)
+        analytics =insights = generate_insights(analytics)
 
         return {
             "filename": file.filename,
