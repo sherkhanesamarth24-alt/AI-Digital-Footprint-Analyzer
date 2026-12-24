@@ -49,6 +49,7 @@ async def upload_csv(file: UploadFile = File(...)):
             "cleaned_rows": len(cleaned_df),
             "removed_rows": original_rows - len(cleaned_df),
             "analytics": analytics,
+            "insights": insights,
             "message": "CSV analyzed successfully!"
         }
 
