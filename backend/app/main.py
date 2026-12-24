@@ -42,8 +42,7 @@ async def upload_csv(file: UploadFile = File(...)):
         cleaned_df = clean_activity_data(df)
 
         analytics = analyze_website_usage(cleaned_df)
-        insights = generate_insights(analytics)
-
+        insights = privacy_suggestions = check_privacy_awareness(cleaned_df)
         return {
             "filename": file.filename,
             "original_rows": original_rows,
@@ -51,6 +50,7 @@ async def upload_csv(file: UploadFile = File(...)):
             "removed_rows": original_rows - len(cleaned_df),
             "analytics": analytics,
             "insights": insights,
+            "privacy_suggestions": privacy_suggestions,
             "message": "CSV analyzed successfully!"
         }
 
